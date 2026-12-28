@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Printinity — 3D ნაბეჭდი ნივთები</title>
+<meta name="claude:search" content="Printinity-ის 3D ნაბეჭდი ნივთების ქართული კატალოგი. ნივთების დათვალიერება კატეგორიებით და შეკვეთა Facebook გვერდზე. 3D printing gallery, portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--mute:#546079;--line:#cdd4e3;--a:#e8432e;--b:#0b8f87;--c:#f2a900;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101828;--card:#1a2438;--ink:#eef1f8;--mute:#a9b4cc;--line:#33405c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101828;--card:#1a2438;--ink:#eef1f8;--mute:#a9b4cc;--line:#33405c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 "Noto Sans Georgian",sans-serif}
+.wrap{max-width:68rem;margin:auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;font-weight:800;font-size:1.25rem}
+a{color:inherit}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:end;padding:2.5rem 0 0;border-bottom:6px solid var(--ink)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.25;margin:0 0 1rem}
+.hero p{color:var(--mute);max-width:32rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 2.5rem}
+.btn{font:600 1rem "Noto Sans Georgian",sans-serif;padding:.7rem 1.2rem;border:2px solid var(--ink);border-radius:4px;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--a);border-color:var(--a);color:#fff}
+.vase{display:flex;flex-direction:column;align-items:center}
+.vase i{display:block;height:9px;margin-top:2px;border-radius:9px;background:var(--a);animation:print .3s both}
+@keyframes print{from{opacity:0;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.vase i{animation:none}html{scroll-behavior:auto}}
+h2{font-size:1.7rem;margin:3rem 0 1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1.25rem}
+.item{font:inherit;color:inherit;text-align:left;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.pic{aspect-ratio:1;display:grid;place-items:center;font-size:4rem;background:repeating-linear-gradient(transparent 0 7px,var(--line) 7px 8px)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.item span{display:block;padding:.75rem 1rem;font-weight:600}
+ol{padding-left:1.4rem;max-width:34rem}
+li{margin-bottom:.5rem}
+footer{margin-top:3rem;padding:2rem 0;border-top:6px solid var(--ink)}
+dialog{width:min(92vw,22rem);padding:1.25rem;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,30,.7)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media(max-width:40rem){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>Printinity</span></header>
+<section class="hero">
+<div>
+<h1>ფენა-ფენა შექმნილი ნივთები</h1>
+<p>3D პრინტერზე დაბეჭდილი საახალწლო სათამაშოები, ბრელოკები, საჩუქრები და სახლის ნივთები.</p>
+<div class="btns">
+<a class="btn main" href="#works" id="see">ნამუშევრების ნახვა</a>
+<a class="btn" href="https://www.facebook.com/share/1Ad6BmBLdm/" target="_blank" rel="noopener">მოგვწერეთ Facebook-ზე</a>
+</div>
+</div>
+<div class="vase" id="vase" aria-hidden="true"></div>
+</section>
+
+<h2 id="works">ჩვენი ნამუშევრები</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+<h2>როგორ შევუკვეთო</h2>
+<ol>
+<li>მოგვწერეთ Facebook-ზე და გვითხარით, რა გსურთ.</li>
+<li>შევთანხმდებით ზომაზე, ფერსა და ფასზე.</li>
+<li>დავბეჭდავთ და გადმოგცემთ.</li>
+</ol>
+<footer><a href="https://www.facebook.com/share/1Ad6BmBLdm/" target="_blank" rel="noopener">Printinity Facebook-ზე</a></footer>
+</div>
+
+<dialog id="dlg">
+<div class="pic" id="dpic"></div>
+<h3 id="dname"></h3>
+<p id="ddesc"></p>
+<div class="btns" style="margin:0">
+<a class="btn main" href="https://www.facebook.com/share/1Ad6BmBLdm/" target="_blank" rel="noopener">შეკვეთა Facebook-ზე</a>
+<form method="dialog"><button class="btn">დახურვა</button></form>
+</div>
+</dialog>
+
+<script src="oggetti.js"></script>
+<script>
+// ნივთები: შეცვალეთ სახელი, აღწერა, კატეგორია; img-ში ჩასვით ფოტო
+const $=id=>document.getElementById(id);
+[60,44,36,40,56,76,98,116,128,132,126,112,94,82].forEach((w,i,a)=>{
+const s=document.createElement("i");s.style.width=w+"%";s.style.animationDelay=(a.length-i)*.09+"s";$("vase").append(s)});
+function pic(el,p){el.textContent=p.img?"":"🧩";if(p.img){const m=new Image();m.src=p.img;m.alt=p.name;el.append(m)}}
+function show(cat){
+$("grid").textContent="";
+items.filter(p=>cat==="ყველა"||p.cat===cat).forEach(p=>{
+const b=document.createElement("button");b.className="item";
+const d=document.createElement("div");d.className="pic";pic(d,p);
+const n=document.createElement("span");n.textContent=p.name;
+b.append(d,n);b.onclick=()=>{pic($("dpic"),p);$("dname").textContent=p.name;$("ddesc").textContent=p.desc;$("dlg").showModal()};
+$("grid").append(b)});
+for(const f of $("filters").children)f.setAttribute("aria-pressed",f.textContent===cat)}
+["ყველა",...new Set(items.map(p=>p.cat))].forEach(c=>{
+const b=document.createElement("button");b.className="btn";b.textContent=c;b.onclick=()=>show(c);$("filters").append(b)});
+$("see").onclick=e=>{e.preventDefault();$("works").scrollIntoView()};
+show("ყველა");
+</script>
+</body>
+</html>
